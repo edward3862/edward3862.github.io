@@ -144,6 +144,20 @@
                 margin-bottom: 0.5em;
             }
 
+            .news-section ul {
+                height: 12.8em; /* 8 lines at a line-height of 1.6 */
+                line-height: 1.6;
+                overflow-y: scroll;
+                scrollbar-gutter: stable;
+                border: 1px solid #eee;
+                border-radius: 5px;
+                padding: 0 16px 0 28px;
+            }
+
+            .news-section li {
+                margin-bottom: 0;
+            }
+
             .social-links {
                 text-align: center;
                 margin-top: 2em;
@@ -165,6 +179,35 @@
 
             .publication-item:last-child {
                 border-bottom: none;
+            }
+
+            .publications-section .publication-item[hidden] {
+                display: none;
+            }
+
+            .publications-section .section-heading {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 0.5em;
+            }
+
+            .publication-toggle {
+                border: 0;
+                background: none;
+                color: #1772d0;
+                padding: 0;
+                font: inherit;
+                font-size: 0.55em;
+                font-weight: 400;
+                cursor: pointer;
+            }
+
+            .publication-toggle:hover,
+            .publication-toggle:focus-visible {
+                color: #f09228;
+                text-decoration: underline;
             }
 
             .publication-media {
@@ -365,11 +408,12 @@
                         Driven by a passion for Deep Generative Models, I
                         explore the synergy between Machine Learning, Computer
                         Vision, and Computer Graphics. Recently, my research has
-                        focused on building controllable and transferable AIGC
-                        systems that can not only generate images, videos, 3D
-                        content, or music, but also understand and evolve
-                        through Open-World scenarios to empower human
-                        creativity.
+                        focused on building visual and multimodal generative
+                        models that not only produce high-quality images,
+                        videos, 3D content, and music, but also learn from
+                        visual context and infer the underlying properties of
+                        visual scenes, enabling more controllable and
+                        transferable AIGC systems.
                     </p>
                     <address>
                         Address: L6-811, Shenzhen University Cang Hai Campus,
@@ -416,6 +460,24 @@
             <section class="news-section">
                 <h2 class="section-heading">News</h2>
                 <ul>
+                    <li>
+                        [2026-12] One paper on efficient visual tokenizer is
+                        accepted by AAAI 2027.
+                    </li>
+                    <li>
+                        [2026-11] We release
+                        <a href="https://njuczl.github.io/EmbroMaster/"
+                            >EmbroMaster</a
+                        >, an agentic system for multi-stitch embroidery
+                        synthesis.
+                    </li>
+                    <li>
+                        [2026-10] We release
+                        <a href="https://arxiv.org/abs/2610.11138"
+                            >IntrinSync</a
+                        >, a unified model for reciprocal inverse and forward
+                        rendering.
+                    </li>
                     <li>
                         [2026-06] One paper on
                         <a
@@ -484,19 +546,19 @@
                 </ul>
             </section>
 
-            <section class="publications-section">
-                <h2 class="section-heading">Publications</h2>
+            <section class="preprints-section">
+                <h2 class="section-heading">Preprints</h2>
 
                 <article class="publication-item">
                     <div class="publication-media">
                         <img
                             src="asset/teaser/gu2026intrinsync.png"
-                            alt="DA4D Teaser"
+                            alt="IntrinSync Teaser"
                             class="teaser-image"
                         />
                     </div>
                     <div class="publication-details">
-                        <h3 class="paper-title" id="paper-imgdecom">
+                        <h3 class="paper-title" id="paper-intrinsync">
                             IntrinSync: Joint Intrinsic Decomposition and
                             Reciprocal Rendering
                         </h3>
@@ -535,6 +597,135 @@
                 </article>
 
                 <article class="publication-item">
+                    <div class="publication-media">
+                        <img
+                            src="asset/teaser/chen2026embro.jpg"
+                            alt="EmbroMaster embroidery synthesis teaser"
+                            class="teaser-image"
+                        />
+                    </div>
+                    <div class="publication-details">
+                        <h3 class="paper-title" id="paper-embromaster">
+                            EmbroMaster: Controllable Multi-Stitch Embroidery
+                            Synthesis with Craft-Aware Planning
+                        </h3>
+                        <p class="authors">
+                            Zhanlin Chen<span class="superscript">&#8224;</span>,
+                            <strong>Zheng Gu</strong
+                            ><span class="superscript">&#8224;</span>, Hao Liang,
+                            Wenhua Shi, Xin Jin, Jing Huo, and Yang Gao
+                        </p>
+                        <p class="authors">&#8224;Equal contribution.</p>
+                        <p class="links">
+                            <a
+                                href="https://njuczl.github.io/EmbroMaster/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Project Page]</a
+                            >
+                            <a
+                                href="https://arxiv.org/abs/2611.35475"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Arxiv]</a
+                            >
+                        </p>
+                    </div>
+                </article>
+
+                <article class="publication-item">
+                    <div class="publication-media">
+                        <video
+                            muted
+                            autoplay
+                            loop
+                            playsinline
+                            src="asset/teaser/guan2026physrepair.mp4"
+                            class="teaser-video"
+                        ></video>
+                    </div>
+                    <div class="publication-details">
+                        <h3 class="paper-title" id="paper-physrepair">
+                            Agentic Physics-Grounded Video Generation via
+                            Memory-Augmented In-Context Reasoning
+                        </h3>
+                        <p class="authors">
+                            Xikang Guan, Shaocong Yang, Yanqi Bao, Can Wang,
+                            <strong>Zheng Gu</strong>, Zhengqing Chen, Kai Chen,
+                            Jing Huo, and Yang Gao
+                        </p>
+                        <p class="links">
+                            <a
+                                href="https://xxkkxxx.github.io/PhysRepair-Website/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Project Page]</a
+                            >
+                            <a
+                                href="https://arxiv.org/abs/2610.23677"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Arxiv]</a
+                            >
+                            <a
+                                href="https://github.com/xxkkxxx/PhysRepair"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Code]</a
+                            >
+                        </p>
+                    </div>
+                </article>
+
+                <!-- <article class="publication-item">
+                    <div class="publication-details">
+                        <h3 class="paper-title" id="paper-physforge">
+                            PhysForge: Material-Controllable 3D Reconstruction
+                            with Separable Components
+                        </h3>
+                        <p class="authors">
+                            Yuchen Wang, Yanqi Bao, <strong>Zheng Gu</strong>,
+                            Zhengqing Chen, Jieqi Shi, and Jing Huo
+                        </p>
+                        <p class="links">
+                            <a
+                                href="https://masterwanna.github.io/PhysForge.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Project Page]</a
+                            >
+                            <a
+                                href="https://arxiv.org/abs/2610.13681"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Arxiv]</a
+                            >
+                            <a
+                                href="https://github.com/MasterWanna/PhysForge"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >[Code]</a
+                            >
+                        </p>
+                    </div>
+                </article> -->
+            </section>
+
+            <section class="publications-section" id="publication-list">
+                <h2 class="section-heading">
+                    <span id="publications-heading-label">Publications</span>
+                    <button
+                        type="button"
+                        class="publication-toggle"
+                        id="publication-toggle"
+                        aria-controls="publication-list"
+                        hidden
+                    >
+                        Show all
+                    </button>
+                </h2>
+
+                <article class="publication-item selected-publication">
                     <div class="publication-media">
                         <!-- <img src="asset/teaser/gu2026cycle.mp4" class="teaser-image" /> -->
                         <video
@@ -712,7 +903,7 @@
                     </div>
                 </article>
 
-                <article class="publication-item">
+                <article class="publication-item selected-publication">
                     <div class="publication-media">
                         <img
                             src="asset/teaser/gu2024liesgan.jpg"
@@ -746,7 +937,7 @@
                     </div>
                 </article>
 
-                <article class="publication-item">
+                <article class="publication-item selected-publication">
                     <div class="publication-media">
                         <img
                             src="asset/teaser/gu2024analogist.jpg"
@@ -804,7 +995,7 @@
                     </div>
                 </article>
 
-                <article class="publication-item">
+                <article class="publication-item selected-publication">
                     <div class="publication-media">
                         <img
                             src="asset/teaser/gu2021carime.png"
@@ -853,7 +1044,7 @@
                     </div>
                 </article>
 
-                <article class="publication-item">
+                <article class="publication-item selected-publication">
                     <div class="publication-media">
                         <img
                             src="asset/teaser/gu2021lofgan.png"
@@ -1024,32 +1215,32 @@
                 <ul>
                     <li>
                         Fundamentals of Computer, Shenzhen University,
-                        Instructor, 2025 Fall
+                        Instructor. 2025 Fall, 2026 Fall
                     </li>
                     <li>
                         Algorithm Design and Analysis, Shenzhen University,
-                        Instructor, 2025 Fall
+                        Instructor. 2025 Fall, 2026 Fall
                     </li>
                     <li>
-                        Web-based Programming, Shenzhen University, Instructor,
+                        Web-based Programming, Shenzhen University, Instructor.
                         2025 Spring, 2026 Spring
                     </li>
                     <li>
-                        CS3402: Database Systems, City University of HongKong,
-                        Teaching Assistant, 2022-2023
+                        Database Systems, City University of HongKong,
+                        Teaching Assistant. 2022-2023
                     </li>
                     <li>
                         Object-oriented Design Method, Nanjing University,
-                        Teaching Assistant, 2019-2020
+                        Teaching Assistant. 2019-2020
                     </li>
                     <li>
                         Artificial Intelligence, Nanjing University, Teaching
-                        Assistant, 2018-2019
+                        Assistant. 2018-2019
                     </li>
                 </ul>
             </section>
 
-            <section class="honors-section">
+            <!-- <section class="honors-section">
                 <h2 class="section-heading">Honors</h2>
                 <ul>
                     <li><b>Huawei Scholarship</b>, Nanjing University, 2021</li>
@@ -1069,18 +1260,24 @@
                         Challenge of ACM MM, 2019
                     </li>
                 </ul>
-            </section>
+            </section> -->
 
             <section class="service-section">
                 <h2 class="section-heading">Service</h2>
                 <ul>
                     <li>
-                        <b>Conference/Journal Reviewer:</b> SIGGRAPH Asia, ICCV,
-                        ECCV, ACCV, WACV, TVCG, Multimedia Systems.
+                        <b>Conference Reviewer:</b> SIGGRAPH, SIGGRAPH Asia,
+                        CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AAAI, ACCV,
+                        WACV.
                     </li>
                     <li>
-                        <b>Executive Chair:</b> CCF Nanjing University Student
-                        Branch in 2019-2021.
+                        <b>Journal Reviewer:</b> ACM Transactions on Graphics
+                        (TOG), IEEE Transactions on Visualization and Computer
+                        Graphics (TVCG), International Journal of Computer
+                        Vision (IJCV), IEEE
+                        Transactions on Neural Networks and Learning Systems
+                        (TNNLS), IEEE Transactions on Cybernetics (TCYB),
+                        Pattern Recognition.
                     </li>
                 </ul>
             </section>
@@ -1099,5 +1296,52 @@
                 </ul>
             </section>
         </div>
+        <script>
+            const publicationToggle = document.getElementById('publication-toggle');
+            const publicationHeading = document.getElementById('publications-heading-label');
+            const otherPublications = document.querySelectorAll(
+                '.publications-section .publication-item:not(.selected-publication)'
+            );
+
+            function setPublicationsExpanded(expanded) {
+                otherPublications.forEach((item) => {
+                    item.hidden = !expanded;
+                });
+                publicationToggle.setAttribute('aria-expanded', String(expanded));
+                publicationToggle.textContent = expanded
+                    ? 'Show selected only'
+                    : 'Show all';
+                publicationHeading.textContent = expanded
+                    ? 'Publications'
+                    : 'Selected Publications';
+            }
+
+            function revealLinkedPublication() {
+                const target = document.getElementById(location.hash.slice(1));
+                const item = target?.closest('.publications-section .publication-item');
+                if (item?.hidden) {
+                    setPublicationsExpanded(true);
+                    target.scrollIntoView();
+                }
+            }
+
+            setPublicationsExpanded(false);
+            publicationToggle.hidden = false;
+            publicationToggle.addEventListener('click', () => {
+                setPublicationsExpanded(
+                    publicationToggle.getAttribute('aria-expanded') !== 'true'
+                );
+            });
+            document.querySelectorAll('a[href^="#"]').forEach((link) => {
+                link.addEventListener('click', () => {
+                    const item = document
+                        .getElementById(link.hash.slice(1))
+                        ?.closest('.publications-section .publication-item');
+                    if (item?.hidden) setPublicationsExpanded(true);
+                });
+            });
+            window.addEventListener('hashchange', revealLinkedPublication);
+            revealLinkedPublication();
+        </script>
     </body>
 </html>
